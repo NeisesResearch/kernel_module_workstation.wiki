@@ -13,6 +13,7 @@ curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo &&
 chmod a+x ~/bin/repo
 ```
 3. Ensure Nested Virtualization is enabled. If `cat /sys/module/kvm_intel/parameters/nested` does not return 'Y' please see "Enabling Nested Virtualization" below.
+4. Ensure Virtualization is enabled in your BIOS: https://bce.berkeley.edu/enabling-virtualization-in-your-pc-bios.html
 
 ## Procedure
 1. Grab the tutorial repo
