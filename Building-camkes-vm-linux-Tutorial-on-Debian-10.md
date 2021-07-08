@@ -1,6 +1,17 @@
 ## Prerequisites
-* Repo Tool
-* Docker
+1. Get the Docker tool and sel4 specific config files
+```
+curl -fsSL https://get.docker.com -o get-docker.sh &&
+chmod +x get-docker.sh &&
+./get-docker.sh
+```
+2. Get the Repo tool
+```
+mkdir ~/bin &&
+PATH=~/bin:$PATH && 
+curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo &&
+chmod a+x ~/bin/repo
+```
 
 ## Procedure
 1. Grab the tutorial repo
