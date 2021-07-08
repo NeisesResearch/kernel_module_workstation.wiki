@@ -12,7 +12,7 @@ PATH=~/bin:$PATH &&
 curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo &&
 chmod a+x ~/bin/repo
 ```
-3. Ensure Nested Virtualization is enabled. If `cat /sys/module/kvm_intel/parameters/nested` does not return 'Y', please see "Enabling Nested Virtualization" below.
+3. Ensure Nested Virtualization is enabled. If `cat /sys/module/kvm_intel/parameters/nested` does not return 'Y,' please see "Enabling Nested Virtualization" below.
 
 ## Procedure
 1. Grab the tutorial repo
