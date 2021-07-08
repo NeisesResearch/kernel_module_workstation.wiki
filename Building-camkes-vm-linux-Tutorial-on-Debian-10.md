@@ -1,5 +1,5 @@
 ## Prerequisites
-1. Get the Docker tool and sel4 specific config files
+1. Get the Docker tool
 ```
 curl -fsSL https://get.docker.com -o get-docker.sh &&
 chmod +x get-docker.sh &&
@@ -27,7 +27,14 @@ mkdir tutorial
 cd tutorial
 ../init --plat pc99 --tut camkes-vm-linux --solution
 ```
-3. Enter the Docker instance and navigate to the tutorial_build directory, which is a sibling directory of tutorial
+3. Enter the Docker instance
+```
+THIS_DIR=`pwd` &&
+git clone https://github.com/seL4/seL4-CAmkES-L4v-dockerfiles.git myDockerFiles &&
+cd myDockerFiles &&
+make user HOST_DIR=`THIS_DIR`
+```
+4. Navigate to the tutorial_build directory. Configure the project not to use huge pages (CPU dependent) and build
 ```
 cmake -DKernelHugePage=OFF . &&
 ninja
