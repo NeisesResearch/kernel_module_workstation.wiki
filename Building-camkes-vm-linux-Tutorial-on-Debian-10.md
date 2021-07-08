@@ -39,3 +39,7 @@ make user HOST_DIR=`THIS_DIR`
 cmake -DKernelHugePage=OFF . &&
 ninja
 ```
+5. Not in the docker instance, execute the following simulation command:
+```
+sudo ./simulate --machine q35,accel=kvm,kernel-irqchip=split --mem-size 2G --extra-cpu-opts "+vmx" --extra-qemu-args="-enable-kvm -device intel-iommu,intremap=off -net nic,model=e1000"
+```
