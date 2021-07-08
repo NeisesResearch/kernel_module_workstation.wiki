@@ -21,7 +21,7 @@ sudo apt install qemu-kvm
 ```
 crw-rw----+ 1 root kvm 10, 232 Jun 30 09:13 /dev/kvm
 ```
-3c. The second username (in this case, 'kvm') is the group you need to be in. You will need to log out and log back in for this to take effect.
+3c. The second username (in this case, 'kvm') is the group you need to be in, so add yourself to the group now. You will need to log out and log back in for this to take effect.
 ```
 sudo usermod -aG kvm my_username
 ```
