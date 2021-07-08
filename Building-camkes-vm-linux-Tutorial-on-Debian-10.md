@@ -12,8 +12,7 @@ PATH=~/bin:$PATH &&
 curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo &&
 chmod a+x ~/bin/repo
 ```
-3. Ensure Nested Virtualization is enabled.
-3a. Ensure qemu-kvm is updated
+3a. Ensure Nested Virtualization is enabled. First ensure qemu-kvm is updated.
 ```
 sudo apt install qemu-kvm
 ```
