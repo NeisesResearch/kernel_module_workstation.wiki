@@ -14,6 +14,7 @@ chmod a+x ~/bin/repo
 ```
 3a. Ensure Nested Virtualization is enabled. First ensure qemu-kvm is updated.
 ```
+sudo apt-get update &&
 sudo apt install qemu-kvm
 ```
 3b. Ensure your user is in the kvm group. Do `ls -l /dev/kvm` to see something like
