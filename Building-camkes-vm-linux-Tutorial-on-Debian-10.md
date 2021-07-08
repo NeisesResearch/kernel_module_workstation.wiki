@@ -29,7 +29,7 @@ sudo usermod -aG kvm my_username
 ```
 echo "options kvm-intel nested=Y" >> /etc/modprobe.d/kvm_intel.conf
 ```
-3e. Optionally reset the kvm module
+3e. Reset the kvm module
 ```
 modprobe -r kvm-intel &&
 modprobe kvm &&
