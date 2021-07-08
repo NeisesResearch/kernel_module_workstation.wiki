@@ -17,7 +17,7 @@ chmod a+x ~/bin/repo
 sudo apt-get update &&
 sudo apt install qemu-kvm
 ```
-3b. Ensure your user is in the kvm group. If there is no output from `groups | kvm` then do `ls -l /dev/kvm` to see something like
+3b. Ensure your user is in the kvm group. If there is no output from `groups | grep kvm` then do `ls -l /dev/kvm` to see something like
 ```
 crw-rw----+ 1 root kvm 10, 232 Jun 30 09:13 /dev/kvm
 ```
