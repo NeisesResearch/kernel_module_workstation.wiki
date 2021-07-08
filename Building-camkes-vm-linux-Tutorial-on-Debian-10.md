@@ -12,6 +12,19 @@ PATH=~/bin:$PATH &&
 curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo &&
 chmod a+x ~/bin/repo
 ```
+3. Ensure Nested Virtualization is enabled.
+3a. Ensure qemu-kvm is updated
+```
+sudo apt install qemu-kvm
+```
+3b. Ensure your user is in the kvm group. Do `ls -l /dev/kvm` to see something like
+```
+crw-rw----+ 1 root kvm 10, 232 Jun 30 09:13 /dev/kvm
+```
+If kvm is installed. The second username (in this case, 'kvm') is the
+group you need to be in.  Do `sudo useradd your-login kvm`
+
+echo "options kvm-intel nested=Y" >> /etc/modprobe.d/kvm_intel.conf
 
 ## Procedure
 1. Grab the tutorial repo
@@ -43,3 +56,6 @@ ninja
 ```
 sudo ./simulate --machine q35,accel=kvm,kernel-irqchip=split --mem-size 2G --extra-cpu-opts "+vmx" --extra-qemu-args="-enable-kvm -device intel-iommu,intremap=off -net nic,model=e1000"
 ```
+
+## Common Errors and Solutions
+1. 
