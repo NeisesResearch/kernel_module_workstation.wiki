@@ -29,7 +29,7 @@ crw-rw----+ 1 root kvm 10, 232 Jun 30 09:13 /dev/kvm
 ```
 sudo usermod -aG kvm my_username
 ```
-4. Enable nested virtualization by
+4. Enable nested virtualization: https://www.linux-kvm.org/page/Nested_Guests
 ```
 echo "options kvm-intel nested=Y" >> /etc/modprobe.d/kvm_intel.conf
 ```
