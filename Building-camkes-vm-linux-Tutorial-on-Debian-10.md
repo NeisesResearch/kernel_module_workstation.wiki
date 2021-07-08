@@ -21,10 +21,21 @@ sudo apt install qemu-kvm
 ```
 crw-rw----+ 1 root kvm 10, 232 Jun 30 09:13 /dev/kvm
 ```
-If kvm is installed. The second username (in this case, 'kvm') is the
-group you need to be in.  Do `sudo useradd your-login kvm`
-
+3c. The second username (in this case, 'kvm') is the group you need to be in.  Do `sudo usermod -aG kvm my_username`
+3d. Enabled nested virtualization by
+```
 echo "options kvm-intel nested=Y" >> /etc/modprobe.d/kvm_intel.conf
+```
+3e. Optionally reset the kvm module
+```
+modprobe -r kvm-intel &&
+modprobe kvm &&
+modprobe kvm-intel
+```
+3f. Check whether nested virtualization is truly enabled.
+```
+cat /sys/module/kvm_intel/parameters/nested
+```
 
 ## Procedure
 1. Grab the tutorial repo
