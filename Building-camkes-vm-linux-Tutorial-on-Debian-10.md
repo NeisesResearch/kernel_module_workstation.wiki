@@ -12,33 +12,7 @@ PATH=~/bin:$PATH &&
 curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo &&
 chmod a+x ~/bin/repo
 ```
-3a. Ensure Nested Virtualization is enabled. First ensure qemu-kvm is updated.
-```
-sudo apt-get update &&
-sudo apt install qemu-kvm
-```
-3b. Ensure your user is in the kvm group. If there is no output from `groups | grep kvm` then do `ls -l /dev/kvm` to see something like
-```
-crw-rw----+ 1 root kvm 10, 232 Jun 30 09:13 /dev/kvm
-```
-3c. The second username (in this case, 'kvm') is the group you need to be in, so add yourself to the group now. You will need to log out and log back in for this to take effect.
-```
-sudo usermod -aG kvm my_username
-```
-3d. Enabled nested virtualization by
-```
-echo "options kvm-intel nested=Y" >> /etc/modprobe.d/kvm_intel.conf
-```
-3e. Reset the kvm module
-```
-modprobe -r kvm-intel &&
-modprobe kvm &&
-modprobe kvm-intel
-```
-3f. Check whether nested virtualization is truly enabled.
-```
-cat /sys/module/kvm_intel/parameters/nested
-```
+3a. Ensure Nested Virtualization is enabled. See "Enabling Nested Virtualization.
 
 ## Procedure
 1. Grab the tutorial repo
@@ -71,5 +45,31 @@ ninja
 sudo ./simulate --machine q35,accel=kvm,kernel-irqchip=split --mem-size 2G --extra-cpu-opts "+vmx" --extra-qemu-args="-enable-kvm -device intel-iommu,intremap=off -net nic,model=e1000"
 ```
 
-## Common Errors and Solutions
-1. 
+## Enabling Nested Virtualization
+1. First ensure qemu-kvm is updated.
+```
+sudo apt-get update &&
+sudo apt install qemu-kvm
+```
+2. Ensure your user is in the kvm group. If there is no output from `groups | grep kvm` then do `ls -l /dev/kvm` to see something like
+```
+crw-rw----+ 1 root kvm 10, 232 Jun 30 09:13 /dev/kvm
+```
+3. The second username (in this case, 'kvm') is the group you need to be in, so add yourself to the group now. You will need to log out and log back in for this to take effect.
+```
+sudo usermod -aG kvm my_username
+```
+4. Enabled nested virtualization by
+```
+echo "options kvm-intel nested=Y" >> /etc/modprobe.d/kvm_intel.conf
+```
+5. Reset the kvm module
+```
+modprobe -r kvm-intel &&
+modprobe kvm &&
+modprobe kvm-intel
+```
+6. Check whether nested virtualization is truly enabled.
+```
+cat /sys/module/kvm_intel/parameters/nested
+```
