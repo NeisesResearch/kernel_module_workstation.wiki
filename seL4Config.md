@@ -12,6 +12,8 @@ git fetch
 ```
 make clean
 rm Module.symvers
+rm .config
+rm .config.old
 cp .../projects/camkes-vm-images/qemu-arm-virt/linux_configs/config ./.config
 ```
 
