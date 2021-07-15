@@ -11,6 +11,7 @@ git fetch
 2. grab the config from seL4
 ```
 make clean
+rm Module.symvers
 cp .../projects/camkes-vm-images/qemu-arm-virt/linux_configs/config ./.config
 ```
 
