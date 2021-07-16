@@ -1,6 +1,6 @@
 # Cross-Compiling Kernel Modules for use with seL4's Linux VM using qemu-arm-virt from Debian 10
 
-See [the code](https://github.com/NeisesResearch/vm_measure) for the automation of this procedure.
+See [the code](https://github.com/NeisesResearch/kernel_module_workstation) for the automation of this procedure.
 
 1. download linux kernel repo
 ```
