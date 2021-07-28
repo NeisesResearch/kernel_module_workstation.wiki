@@ -108,3 +108,4 @@ clean:
 	make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -C $(KHEAD) M=$(PWD) clean
 
 ```
+10. Build your [project](https://github.com/NeisesResearch/kernel_module_workstation/tree/main/module_minimal) like normal.
